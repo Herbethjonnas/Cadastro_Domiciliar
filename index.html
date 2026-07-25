@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Domiciliar e Territorial - Atenção Primária à Saúde</title>
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2980b9;
+            --light-bg: #ebf5fb;
+            --border-color: #bdc3c7;
+            --text-color: #222222;
+            --req-color: #c0392b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f7;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e8e8;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn-print {
+            background-color: #27ae60;
+        }
+
+        .btn-print:hover {
+            background-color: #1e8449;
+        }
+
+        /* TABELAS E FORMULÁRIO */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        td, th {
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        .header-title {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            padding: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-header {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 6px 12px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .sub-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: var(--light-bg);
+            padding: 4px 10px;
+            margin: 12px 0 8px 0;
+            font-size: 13px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .req {
+            color: var(--req-color);
+        }
+
+        /* INPUTS INTERATIVOS NA PÁGINA WEB */
+        input[type="text"], input[type="date"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            background-color: #fafafa;
+        }
+
+        input[type="text"]:focus, select:focus {
+            background-color: #fff;
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .checkbox-item {
+            display: inline-flex;
+            align-items: center;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-item input {
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        .inline-input {
+            display: inline-block;
+            width: auto;
+            min-width: 150px;
+        }
+
+        .signature-box {
+            margin-top: 15px;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            background-color: #fdfefe;
+            border-radius: 4px;
+        }
+
+        .footer-notes {
+            font-size: 11px;
+            color: #555;
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        /* ESTILOS ESPECÍFICOS PARA IMPRESSÃO / EXPORTAÇÃO PDF */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .action-bar {
+                display: none;
+            }
+
+            input[type="text"], input[type="date"], input[type="number"], select {
+                border: none;
+                border-bottom: 1px solid #000;
+                border-radius: 0;
+                background: transparent;
+                padding: 2px 0;
+            }
+
+            .section-header {
+                background-color: var(--secondary-color) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .header-title {
+                background-color: var(--primary-color) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .sub-header {
+                background-color: var(--light-bg) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- BARRA DE AÇÕES -->
+    <div class="action-bar">
+        <div>
+            <h2 style="margin:0; color: var(--primary-color);">Formulário e-SUS APS</h2>
+            <small style="color: #666;">Cadastro Domiciliar e Territorial (v.3.2) - Preencha e exporte para PDF.</small>
+        </div>
+        <div>
+            <button class="btn btn-print" onclick="window.print()">
+                🖨️ Exportar / Imprimir em PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO DO DOCUMENTO -->
+    <table>
+        <tr>
+            <td colspan="4" class="header-title">CADASTRO DOMICILIAR E TERRITORIAL - ATENÇÃO PRIMÁRIA À SAÚDE</td>
+        </tr>
+        <tr>
+            <td width="25%">
+                <span class="field-label">DIGITADO POR:</span>
+                <input type="text">
+            </td>
+            <td width="25%">
+                <span class="field-label">DATA:</span>
+                <input type="date">
+            </td>
+            <td width="25%">
+                <span class="field-label">CONFERIDO POR:</span>
+                <input type="text">
+            </td>
+            <td width="25%">
+                <span class="field-label">FOLHA Nº:</span>
+                <input type="text">
+            </td>
+        </tr>
+        <tr>
+            <td><span class="field-label">CNS DO PROFISSIONAL <span class="req">*</span>:</span><input type="text"></td>
+            <td><span class="field-label">CBO <span class="req">*</span>:</span><input type="text"></td>
+            <td><span class="field-label">CNES <span class="req">*</span>:</span><input type="text"></td>
+            <td><span class="field-label">INE <span class="req">*</span>:</span><input type="text"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><span class="field-label">DATA DE CADASTRO <span class="req">*</span>:</span><input type="date"></td>
+            <td colspan="2">
+                <span class="field-label">MICROÁREA <span class="req">*</span>:</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" style="width: 80px;" placeholder="01 a 99">
+                    <label class="checkbox-item"><input type="checkbox"> FA (Fora de Área)</label>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 1. ENDEREÇO / LOCAL DE PERMANÊNCIA -->
+    <div class="section-header">1. ENDEREÇO / LOCAL DE PERMANÊNCIA</div>
+    <table>
+        <tr>
+            <td width="25%">
+                <span class="field-label">CEP:</span>
+                <input type="text">
+            </td>
+            <td width="50%">
+                <span class="field-label">MUNICÍPIO:</span>
+                <input type="text">
+            </td>
+            <td width="25%">
+                <span class="field-label">UF:</span>
+                <input type="text" style="text-transform: uppercase;" maxlength="2">
+            </td>
+        </tr>
+        <tr>
+            <td width="35%">
+                <span class="field-label">BAIRRO <span class="req">*</span>:</span>
+                <input type="text">
+            </td>
+            <td width="30%">
+                <span class="field-label">TIPO DE LOGRADOURO <span class="req">*</span>:</span>
+                <input type="text" placeholder="Rua, Av., Alameda...">
+            </td>
+            <td width="35%">
+                <span class="field-label">NOME DO LOGRADOURO <span class="req">*</span>:</span>
+                <input type="text">
+            </td>
+        </tr>
+        <tr>
+            <td width="35%">
+                <span class="field-label">NÚMERO:</span>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" style="width: 120px;">
+                    <label class="checkbox-item"><input type="checkbox"> Sem Número</label>
+                </div>
+            </td>
+            <td width="30%">
+                <span class="field-label">COMPLEMENTO:</span>
+                <input type="text">
+            </td>
+            <td width="35%">
+                <span class="field-label">PONTO DE REFERÊNCIA:</span>
+                <input type="text">
+            </td>
+        </tr>
+        <tr>
+            <td width="50%" colspan="2">
+                <span class="field-label">TIPO DE IMÓVEL:</span>
+                <select>
+                    <option value="">-- Selecione --</option>
+                    <option>01 - Domicílio</option>
+                    <option>02 - Comércio</option>
+                    <option>03 - Terreno baldio</option>
+                    <option>04 - Ponto Estratégico (cemitério, borracharia, etc.)</option>
+                    <option>05 - Escola</option>
+                    <option>06 - Creche</option>
+                    <option>07 - Abrigo</option>
+                    <option>08 - Instituição de longa permanência para idosos</option>
+                    <option>09 - Unidade prisional</option>
+                    <option>10 - Unidade de medida socioeducativa</option>
+                    <option>11 - Delegacia</option>
+                    <option>12 - Estabelecimento religioso</option>
+                    <option>99 - Outros</option>
+                </select>
+            </td>
+            <td width="50%">
+                <span class="field-label">TELEFONES PARA CONTATO:</span>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" placeholder="Tel. Residência: (00) 0000-0000">
+                    <input type="text" placeholder="Tel. Contato: (00) 00000-0000">
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 2. CONDIÇÕES DE MORADIA -->
+    <div class="section-header">2. CONDIÇÕES DE MORADIA</div>
+    <table>
+        <tr>
+            <td width="70%">
+                <span class="field-label">SITUAÇÃO DE MORADIA / POSSE DA TERRA:</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Próprio</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Financiado</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Alugado</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Arrendado</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Cedido</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Ocupação</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Situação de Rua</label>
+                    <label class="checkbox-item"><input type="radio" name="sit_moradia"> Outra</label>
+                </div>
+            </td>
+            <td width="30%">
+                <span class="field-label">LOCALIZAÇÃO:</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="localizacao"> Urbana</label>
+                    <label class="checkbox-item"><input type="radio" name="localizacao"> Rural</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span class="field-label">TIPO DE DOMICÍLIO:</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="tipo_domicilio"> Casa</label>
+                    <label class="checkbox-item"><input type="radio" name="tipo_domicilio"> Apartamento</label>
+                    <label class="checkbox-item"><input type="radio" name="tipo_domicilio"> Cômodo</label>
+                    <label class="checkbox-item"><input type="radio" name="tipo_domicilio"> Outro</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span class="field-label">EM CASO DE ÁREA DE PRODUÇÃO RURAL (Condição de Posse e Uso da Terra):</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Proprietário</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Parceiro(a) / Meeiro(a)</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Assentado(a)</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Posseiro</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Arrendatário(a)</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Comodatário(a)</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Beneficiário(a) do Banco da Terra</label>
+                    <label class="checkbox-item"><input type="radio" name="area_rural"> Não se aplica</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="50%">
+                <span class="field-label">Nº DE MORADORES:</span>
+                <input type="number" min="0">
+            </td>
+            <td width="50%">
+                <span class="field-label">Nº DE CÔMODOS:</span>
+                <input type="number" min="0">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span class="field-label">MATERIAL PREDOMINANTE NA CONSTRUÇÃO DAS PAREDES EXTERNAS:</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Alvenaria / Tijolo com Revestimento</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Alvenaria / Tijolo sem Revestimento</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Taipa com Revestimento</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Taipa sem Revestimento</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Madeira Aparelhada</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Material Aproveitado</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Palha</label>
+                    <label class="checkbox-item"><input type="radio" name="material_parede"> Outro Material</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="60%">
+                <span class="field-label">TIPO DE ACESSO AO DOMICÍLIO:</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="acesso"> Pavimento</label>
+                    <label class="checkbox-item"><input type="radio" name="acesso"> Chão Batido</label>
+                    <label class="checkbox-item"><input type="radio" name="acesso"> Fluvial</label>
+                    <label class="checkbox-item"><input type="radio" name="acesso"> Outro</label>
+                </div>
+            </td>
+            <td width="40%">
+                <span class="field-label">DISPONIBILIDADE DE ENERGIA ELÉTRICA?</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="energia"> Sim</label>
+                    <label class="checkbox-item"><input type="radio" name="energia"> Não</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="50%">
+                <span class="field-label">ABASTECIMENTO DE ÁGUA:</span>
+                <div class="checkbox-group" style="flex-direction: column; gap: 4px;">
+                    <label class="checkbox-item"><input type="radio" name="abastecimento_agua"> Rede Encanada até o Domicílio</label>
+                    <label class="checkbox-item"><input type="radio" name="abastecimento_agua"> Poço / Nascente no Domicílio</label>
+                    <label class="checkbox-item"><input type="radio" name="abastecimento_agua"> Cisterna</label>
+                    <label class="checkbox-item"><input type="radio" name="abastecimento_agua"> Carro Pipa</label>
+                    <label class="checkbox-item"><input type="radio" name="abastecimento_agua"> Outro</label>
+                </div>
+            </td>
+            <td width="50%">
+                <span class="field-label">ÁGUA PARA CONSUMO NO DOMICÍLIO:</span>
+                <div class="checkbox-group" style="flex-direction: column; gap: 4px;">
+                    <label class="checkbox-item"><input type="radio" name="agua_consumo"> Filtrada</label>
+                    <label class="checkbox-item"><input type="radio" name="agua_consumo"> Fervida</label>
+                    <label class="checkbox-item"><input type="radio" name="agua_consumo"> Clorada</label>
+                    <label class="checkbox-item"><input type="radio" name="agua_consumo"> Mineral</label>
+                    <label class="checkbox-item"><input type="radio" name="agua_consumo"> Sem Tratamento</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="50%">
+                <span class="field-label">FORMA DE ESCOAMENTO DO BANHEIRO OU SANITÁRIO:</span>
+                <div class="checkbox-group" style="flex-direction: column; gap: 4px;">
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Rede Coletora de Esgoto ou Pluvial</label>
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Fossa Séptica</label>
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Fossa Rudimentar</label>
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Direto para um Rio, Lago ou Mar</label>
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Céu Aberto</label>
+                    <label class="checkbox-item"><input type="radio" name="esgotamento"> Outra Forma</label>
+                </div>
+            </td>
+            <td width="50%">
+                <span class="field-label">DESTINO DO LIXO:</span>
+                <div class="checkbox-group" style="flex-direction: column; gap: 4px;">
+                    <label class="checkbox-item"><input type="radio" name="lixo"> Coletado</label>
+                    <label class="checkbox-item"><input type="radio" name="lixo"> Queimado / Enterrado</label>
+                    <label class="checkbox-item"><input type="radio" name="lixo"> Céu Aberto</label>
+                    <label class="checkbox-item"><input type="radio" name="lixo"> Outro</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span class="field-label">ANIMAIS NO DOMICÍLIO?</span>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="radio" name="animais"> Sim</label>
+                    <label class="checkbox-item"><input type="radio" name="animais"> Não</label>
+                    <span style="margin-left: 15px; font-weight: bold; font-size:11px;">SE SIM, QUAL(IS)?</span>
+                    <label class="checkbox-item"><input type="checkbox"> Gato</label>
+                    <label class="checkbox-item"><input type="checkbox"> Cachorro</label>
+                    <label class="checkbox-item"><input type="checkbox"> Pássaro</label>
+                    <label class="checkbox-item"><input type="checkbox"> Outros</label>
+                    <span style="margin-left: 10px;">Quantos: <input type="number" class="inline-input" style="width: 70px;"></span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 3. FAMÍLIAS -->
+    <div class="section-header">3. FAMÍLIAS</div>
+    <table>
+        <thead>
+            <tr style="background-color: var(--light-bg);">
+                <th width="15%">Nº PRONTUÁRIO FAMILIAR</th>
+                <th width="30%">CNS OU CPF DO RESPONSÁVEL <span class="req">**</span></th>
+                <th width="15%">DATA DE NASC. RESPONSÁVEL</th>
+                <th width="15%">RENDA FAMILIAR (SAL. MÍNIMO)</th>
+                <th width="10%">Nº MEMBROS</th>
+                <th width="15%">RESIDE DESDE (MÊS/ANO)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text">
+                        <label class="checkbox-item"><input type="checkbox"> Mudou-se</label>
+                    </div>
+                </td>
+                <td><input type="date"></td>
+                <td><input type="text"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="text" placeholder="MM/AAAA"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text">
+                        <label class="checkbox-item"><input type="checkbox"> Mudou-se</label>
+                    </div>
+                </td>
+                <td><input type="date"></td>
+                <td><input type="text"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="text" placeholder="MM/AAAA"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text">
+                        <label class="checkbox-item"><input type="checkbox"> Mudou-se</label>
+                    </div>
+                </td>
+                <td><input type="date"></td>
+                <td><input type="text"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="text" placeholder="MM/AAAA"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text">
+                        <label class="checkbox-item"><input type="checkbox"> Mudou-se</label>
+                    </div>
+                </td>
+                <td><input type="date"></td>
+                <td><input type="text"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="text" placeholder="MM/AAAA"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- TERMO DE RECUSA DO CADASTRO DOMICILIAR -->
+    <div class="sub-header">TERMO DE RECUSA DO CADASTRO DOMICILIAR DA ATENÇÃO BÁSICA</div>
+    <div class="signature-box">
+        <p style="margin: 0 0 10px 0; font-size: 12px; text-align: justify; line-height: 1.5;">
+            Eu, <input type="text" class="inline-input" style="width: 300px;">, portador(a) do RG nº <input type="text" class="inline-input" style="width: 150px;">, 
+            gozando de plena consciência dos meus atos, recuso este cadastro, mesmo que isso facilite o acompanhamento a minha saúde e de meus familiares. 
+            Estou ciente de que essa recusa não implicará o não atendimento na unidade de saúde.
+        </p>
+        <div style="margin-top: 20px; text-align: center;">
+            <input type="text" style="width: 400px; text-align: center;" placeholder="Assinatura / Nome do Declarante"><br>
+            <span style="font-size: 11px; color: #555;">Assinatura</span>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 4. INSTITUIÇÃO DE PERMANÊNCIA -->
+    <div class="section-header" style="margin-top: 25px;">4. INSTITUIÇÃO DE PERMANÊNCIA</div>
+    <table>
+        <tr>
+            <td width="60%">
+                <span class="field-label">NOME DA INSTITUIÇÃO DE PERMANÊNCIA:</span>
+                <input type="text">
+            </td>
+            <td width="40%">
+                <span class="field-label">EXISTEM OUTROS PROFISSIONAIS DE SAÚDE VINCULADOS À INSTITUIÇÃO?</span>
+                <small style="display:block; color:#666; font-size:10px;">(Não inclui profissionais da rede pública de saúde)</small>
+                <div class="checkbox-group" style="margin-top:4px;">
+                    <label class="checkbox-item"><input type="radio" name="prof_inst"> Sim</label>
+                    <label class="checkbox-item"><input type="radio" name="prof_inst"> Não</label>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="sub-header">IDENTIFICAÇÃO DO RESPONSÁVEL TÉCNICO DA INSTITUIÇÃO DE PERMANÊNCIA</div>
+    <table>
+        <tr>
+            <td width="50%">
+                <span class="field-label">NOME DO RESPONSÁVEL TÉCNICO:</span>
+                <input type="text">
+            </td>
+            <td width="50%">
+                <span class="field-label">CNS DO RESPONSÁVEL:</span>
+                <input type="text">
+            </td>
+        </tr>
+        <tr>
+            <td width="50%">
+                <span class="field-label">CARGO NA INSTITUIÇÃO:</span>
+                <input type="text">
+            </td>
+            <td width="50%">
+                <span class="field-label">TEL. CONTATO:</span>
+                <input type="text" placeholder="(00) 00000-0000">
+            </td>
+        </tr>
+    </table>
+
+    <div class="sub-header">TERMO DE RECUSA DA INSTITUIÇÃO DE PERMANÊNCIA</div>
+    <div class="signature-box">
+        <p style="margin: 0 0 10px 0; font-size: 12px; text-align: justify; line-height: 1.5;">
+            Eu, <input type="text" class="inline-input" style="width: 300px;">, portador(a) do RG nº <input type="text" class="inline-input" style="width: 150px;">, 
+            responsável técnico pela instituição, recuso este cadastro, mesmo que essa recusa dificulte o acompanhamento da saúde das pessoas abrigadas/residentes nesta instituição. 
+            Estou ciente de que esta recusa não implicará o não atendimento pela equipe de saúde.
+        </p>
+        <div style="margin-top: 20px; text-align: center;">
+            <input type="text" style="width: 400px; text-align: center;" placeholder="Assinatura / Nome do Responsável Técnico"><br>
+            <span style="font-size: 11px; color: #555;">Assinatura</span>
+        </div>
+    </div>
+
+    <!-- RODAPÉ E NOTAS -->
+    <div class="footer-notes">
+        <em>Modelo Oficial e-SUS AB v.3.2 - Cadastro Domiciliar e Territorial. Otimizado para preenchimento web e impressão/exportação PDF.</em>
+    </div>
+
+</div>
+
+</body>
+</html>
