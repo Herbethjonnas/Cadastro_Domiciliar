@@ -325,12 +325,12 @@
                 <input type="text">
             </td>
             <td width="30%">
-                <span class="field-label">TIPO DE LOGRADOURO <span class="req">*</span>:</span>
-                <input type="text" placeholder="Rua, Av., Alameda...">
+                <span class="field-label">NOME DO LOGRADOURO <span class="req">*</span>:</span>
+                <input type="text" >
             </td>
             <td width="35%">
-                <span class="field-label">NOME DO LOGRADOURO <span class="req">*</span>:</span>
-                <input type="text">
+                <span class="field-label">TIPO DE LOGRADOURO <span class="req">*</span>:</span>
+                <input type="text" placeholder="Rua, Av...">
             </td>
         </tr>
         <tr>
@@ -351,7 +351,7 @@
             </td>
         </tr>
         <tr>
-            <td width="50%" colspan="2">
+            <td width="50%" colspan="1">
                 <span class="field-label">TIPO DE IMÓVEL:</span>
                 <select>
                     <option value="">-- Selecione --</option>
@@ -370,11 +370,11 @@
                     <option>99 - Outros</option>
                 </select>
             </td>
-            <td width="50%">
+            <td width="50%" colspan="2">
                 <span class="field-label">TELEFONES PARA CONTATO:</span>
                 <div style="display: flex; gap: 8px;">
-                    <input type="text" placeholder="Tel. Residência: (00) 0000-0000">
-                    <input type="text" placeholder="Tel. Contato: (00) 00000-0000">
+                    <input type="text" placeholder="Tel.(00) 0000-0000">
+                    <input type="text" placeholder="Tel.(00) 00000-0000">
                 </div>
             </td>
         </tr>
@@ -558,7 +558,20 @@
                     </div>
                 </td>
                 <td><input type="date"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="number" min="1"></td>
+                <td><input type="text" placeholder="MM/AAAA"></td>
+            </tr>
+            <tr>
                 <td><input type="text"></td>
+                <td>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text">
+                        <label class="checkbox-item"><input type="checkbox">Mudou-se</label>
+                    </div>
+                </td>
+                <td><input type="date"></td>
+                <td><input type="number" min="1"></td>
                 <td><input type="number" min="1"></td>
                 <td><input type="text" placeholder="MM/AAAA"></td>
             </tr>
@@ -571,7 +584,7 @@
                     </div>
                 </td>
                 <td><input type="date"></td>
-                <td><input type="text"></td>
+                <td><input type="number" min="1"></td>
                 <td><input type="number" min="1"></td>
                 <td><input type="text" placeholder="MM/AAAA"></td>
             </tr>
@@ -584,20 +597,7 @@
                     </div>
                 </td>
                 <td><input type="date"></td>
-                <td><input type="text"></td>
                 <td><input type="number" min="1"></td>
-                <td><input type="text" placeholder="MM/AAAA"></td>
-            </tr>
-            <tr>
-                <td><input type="text"></td>
-                <td>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        <input type="text">
-                        <label class="checkbox-item"><input type="checkbox"> Mudou-se</label>
-                    </div>
-                </td>
-                <td><input type="date"></td>
-                <td><input type="text"></td>
                 <td><input type="number" min="1"></td>
                 <td><input type="text" placeholder="MM/AAAA"></td>
             </tr>
@@ -678,7 +678,7 @@
 
     <!-- RODAPÉ E NOTAS -->
     <div class="footer-notes">
-        <em>Modelo Oficial e-SUS AB v.3.2 - Cadastro Domiciliar e Territorial. Com impressão/exportação PDF. By Herbeth Jonnas</em>
+        <em>Modelo Oficial e-SUS AB v.3.2 - Cadastro Domiciliar. Criado para Exportação em PDF. By- Herbeth Jonnas.</em>
     </div>
 
 </div>
